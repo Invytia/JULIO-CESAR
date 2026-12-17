@@ -50,8 +50,6 @@ main>section{position:relative;display:flow-root;padding:68px 0;text-align:cente
 .opened .card{transform:translateY(-64%) scale(1.07)}
 .pocket{position:absolute;z-index:2;inset:0;border-radius:4px 4px 12px 12px;pointer-events:none;
   background:linear-gradient(180deg,#f3e6d0,#e4d0ae);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
-.pocket-txt{position:absolute;z-index:3;left:0;right:0;bottom:16px;text-align:center;font-family:Sancreek,serif;font-size:20px;color:#8d4d31;transition:opacity .4s}
-.opened .pocket-txt{opacity:0}
 .flap{position:absolute;top:0;left:0;right:0;height:62%;background:linear-gradient(180deg,#d9c19b,#e6d3b2);clip-path:polygon(0 0,100% 0,50% 100%);
   transform-origin:top;z-index:4;transition:transform .9s ease .25s,z-index 0s .6s}
 .opened .flap{transform:rotateX(180deg);z-index:0}
@@ -98,7 +96,7 @@ h2.t{font-family:Rye,serif;font-weight:400;font-size:clamp(28px,8vw,40px);margin
 
 /* ---------- Hero ---------- */
 #hero{min-height:100svh;padding:0;display:flex;align-items:flex-end;justify-content:center;background:#1b100a}
-#hero .bg{position:absolute;inset:-4%;background:#1b100a url(assets/silueta.jpg) center/cover no-repeat;animation:kb 22s ease-in-out infinite alternate;will-change:transform}
+#hero .bg{position:absolute;inset:-4%;background:#1b100a url(assets/nueva.jpg) center/cover no-repeat;animation:kb 22s ease-in-out infinite alternate;will-change:transform}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.09)}}
 #hero .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(20,12,7,.92) 0%,rgba(20,12,7,.25) 42%,rgba(20,12,7,.1) 100%)}
 #lights{position:absolute;top:0;left:0;right:0;height:60px;display:flex;justify-content:space-around;z-index:3;pointer-events:none}
@@ -107,7 +105,8 @@ h2.t{font-family:Rye,serif;font-weight:400;font-size:clamp(28px,8vw,40px);margin
 @keyframes tw{from{opacity:.45}to{opacity:1}}
 #hero .txt{position:relative;z-index:4;padding:0 18px 60px;width:100%;max-width:560px}
 #hero .sm{font-family:Sancreek,serif;font-size:clamp(26px,8vw,38px);color:var(--beige);text-shadow:0 3px 0 #000;opacity:0;transform:translateY(20px);transition:all 1s ease .3s}
-#hero h1{margin:4px 0 0;font-weight:400;font-size:clamp(46px,15vw,84px);line-height:1.05}
+#hero h1{margin:4px 0 0;font-weight:400;font-size:min(23vw,13vh,112px);line-height:1.08}
+#hero h1 .w{display:block;white-space:nowrap}
 #hero h1 .lt{display:inline-block;opacity:0;transform:translateY(-60px) rotate(-12deg) scale(1.3);transition:opacity .6s,transform .8s cubic-bezier(.3,1.5,.5,1);transition-delay:calc(.6s + var(--i)*.07s)}
 #hero .row{margin-top:16px;opacity:0;transform:scale(.7);transition:all .9s cubic-bezier(.3,1.5,.5,1) 1.7s}
 #hero.go .sm,#hero.go .row{opacity:1;transform:none}
@@ -185,7 +184,17 @@ footer{padding:36px 0 90px;text-align:center;font-size:15px;letter-spacing:.4em;
   .cal-g .d{opacity:1}.tl::before{transform:none}
   #fx{display:none}
 }
-@media (max-width:380px){.cd{width:66px;height:84px}.cd b{font-size:27px}}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#countdown{gap:clamp(6px,2.4vw,10px)}
+.cd{flex:1 1 0;min-width:0;max-width:76px}
+@media (max-width:380px){
+  .wrap{padding:0 12px}
+  .cd{height:84px}.cd b{font-size:clamp(22px,7.4vw,27px)}
+  .sign .rye{font-size:min(8.2vw,30px)!important}
+  .ev .plank{font-size:20px;padding:10px}.ev .plank b{font-size:17px}
+  .btn{font-size:18px;letter-spacing:.08em;padding:12px 16px}
+  h2.t{font-size:min(8vw,30px)}
+}
 </style>
 </head>
 <body class="lock">
@@ -219,7 +228,6 @@ footer{padding:36px 0 90px;text-align:center;font-size:15px;letter-spacing:.4em;
         <div class="c3">16 · ENERO · 2027</div>
       </div>
       <div class="pocket"></div>
-      <div class="pocket-txt">Estás invitado</div>
       <div class="flap"></div>
       <div class="seal"><div class="h l">JC<small>XV AÑOS</small></div><div class="h r">JC<small>XV AÑOS</small></div></div>
     </div>
@@ -236,7 +244,7 @@ footer{padding:36px 0 90px;text-align:center;font-size:15px;letter-spacing:.4em;
     <div id="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="txt">
       <div class="sm">Mis XV Años</div>
-      <h1 class="gold" id="hero-name" aria-label="Julio César">Julio César</h1>
+      <h1 id="hero-name" aria-label="Julio César">Julio César</h1>
       <div class="row">
         <span class="deco sm c-cactus"><svg class="ic"><use href="#i-cactus"/></svg></span>
         <span class="deco sm c-hat"><svg class="ic"><use href="#i-hat"/></svg></span>
@@ -278,7 +286,7 @@ footer{padding:36px 0 90px;text-align:center;font-size:15px;letter-spacing:.4em;
   <section>
     <div class="wrap">
       <div class="parch rv" data-a="zoom">
-        <div style="font-size:22px;letter-spacing:.2em">Con la bendición de mis padres</div>
+        <div style="font-size:22px;letter-spacing:.2em">Con la bendición de Dios y de mis padres</div>
         <div class="names rv" data-a="left" style="--d:.3;margin-top:14px">Julio</div>
         <div class="rye rv" data-a="zoom" style="--d:.5;font-size:28px;color:var(--letrero);margin:6px 0">&amp;</div>
         <div class="names rv" data-a="right" style="--d:.7">Sanjuanita Varela</div>
@@ -428,7 +436,8 @@ let countdownTimer = null;
 /* Letras del nombre del hero (caen una por una) */
 (function splitName(){
   const h = document.getElementById('hero-name');
-  h.innerHTML = [...EVENTO.festejado].map((c,i)=> c===' ' ? ' ' : `<span class="lt" style="--i:${i}" aria-hidden="true">${c}</span>`).join('');
+  let i = 0;
+  h.innerHTML = EVENTO.festejado.split(' ').map(w=>`<span class="w" aria-hidden="true">${[...w].map(c=>`<span class="lt gold" style="--i:${i++}">${c}</span>`).join('')}</span>`).join('');
 })();
 
 function iniciarApertura(){
